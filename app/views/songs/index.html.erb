@@ -4,13 +4,26 @@
 
 <h1>Songs</h1>
 
-<div id="songs">
-  <% @songs.each do |song| %>
-    <%= render song %>
-    <p>
-      <%= link_to "Show this song", song %>
-    </p>
-  <% end %>
-</div>
+<table class="songs-table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>BPM</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @songs.each do |song| %>
+      <tr>
+        <td><%= song.title %></td>
+        <td><%= song.bpm %></td>
+        <td>
+          <%= link_to "Edit", edit_song_path(song) %> |
+          <%= link_to "Delete", song, method: :delete, data: { confirm: "Are you sure?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
 
-<%= link_to "New song", new_song_path %>
+<%= link_to "New song", new_song_path, class: "new-song-link" %>
