@@ -3,7 +3,11 @@ class SongsController < ApplicationController
 
   # GET /songs or /songs.json
   def index
-    @songs = Song.order(:bpm)
+    if params[:order] == "desc"
+      @songs = Song.order(bpm: :desc)
+    else
+      @songs = Song.order(bpm: :asc)
+    end
   end
 
   # GET /songs/1 or /songs/1.json

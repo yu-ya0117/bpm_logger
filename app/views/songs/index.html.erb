@@ -4,6 +4,8 @@
 
 <h1>Songs</h1>
 
+<%= link_to "BPM昇順", songs_path(order: "asc") %> |
+<%= link_to "BPM降順", songs_path(order: "desc") %>
 <table class="songs-table">
   <thead>
     <tr>
